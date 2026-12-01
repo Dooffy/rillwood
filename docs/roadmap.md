@@ -253,6 +253,23 @@ Release:
 - [ ] 22. App Store: tvOS on the existing app (Universal Purchase), screenshots, review
 - [ ] 23. Optional: Top Shelf extension (Continue Watching on the Apple TV home screen)
 
+## TV - Android TV / Google TV (post-MVP)
+
+Spike 2026-12-01 (Google TV emulator, quick fixes kept off `main`): builds with the same TV fork, the Apple TV views show, mpv plays; sizes, icons, tabs, Back, focus and text input need work. Findings: `docs/research/android-tv.md`. Same `Tv<Screen>` views as Apple TV; tvOS vs Android TV only through `features`, tokens and `components/tv/` (`docs/decisions/tv-code-structure.md` rule 7). Order: 1 → 2, then 3 + 4 in parallel; 6 before 5, 7, 8, 9.
+
+- [x] 0. Research + plan (`docs/research/android-tv.md`, this list)
+- [ ] 1. Build: config plugin for the Android TV prebuild (`EXPO_TV=1 -p android` with no hand edits) - `adjustPan` on TV only, launcher banner (`androidTVBanner`, 320 × 180), build + install steps in `docs/decisions/tv-build.md`
+- [ ] 2. Device features: `lastingFiles` false only on tvOS (Android TV keeps the kv-store), Jellyfin device name Apple TV / Android TV (`src/api.ts`), `modules/tv-back` native view on tvOS only, downloads stay off; `setDevice('androidTv')` in `src/testDevice.ts`
+- [ ] 3. TV scale: `tvUnit` (window width / 1920: 1 on tvOS, 0.5 on Android TV) on the `tv` tokens + TV `deviceSizes`; check the shared components shown on TV (cards, avatar, skeletons, `Message`)
+- [ ] 4. TV icons: `TvSymbol` maps SF Symbol names to Material Symbols for every TV icon; a test that every name used has a mapping
+- [ ] 5. Tabs: Android TV tab navigation (left icon rail - `TabsSidebar` - or a top bar; `features.systemTabBar`), focus look, content width, focus back on the card left when coming back from the rail
+- [ ] 6. Focus foundation: Back runs only a holder of the focused screen (`focus.tsx`), focus recovery when the focused view unmounts, rule for display-only items that need focus (Details columns, track lists)
+- [ ] 7. Text fields: `TvTextField.android.tsx` - capsule + hidden input focused from code, uncontrolled, focus back to the capsule when the keyboard closes, field above the keyboard; typing speed on a release build
+- [ ] 8. Remote: media keys (play, pause, rewind, fast forward), hold-to-seek from key repeats, Up from the scrubber to the track buttons (`tvRemote.ts`, `TvPlayerControls`)
+- [ ] 9. Screens: fixes from a full D-pad pass - detail (⋯, Details section, Media card), series, Library panels, Search keyboard, Settings, Who's Watching, Up Next, offline
+- [ ] 10. Test plan: `docs/test-plans/android-tv.md`, run on the emulator and a real Google TV device
+- [ ] 11. Later: player picture on real hardware (hardware decoding, 4K / HDR), Play Store TV requirements + listing, downloads on Android TV (decision)
+
 ## Kids mode (post-MVP)
 
 Phones + tablets. Rules: `docs/context/kids.md`, screens: `docs/research/kids-screens.html` (numbers in brackets).
@@ -282,6 +299,5 @@ Phones + tablets. Rules: `docs/context/kids.md`, screens: `docs/research/kids-sc
 
 - [ ] Kids mode: own playback settings while it's on (e.g. autoplay off only for the kid) - today playback settings are device-wide (a shared phone's Settings from kids mode shows only the Kids Mode card)
 
-- [ ] Research Google TV / Android TV: same RN TV fork as Apple TV (`docs/research/apple-tv.md`), player + focus on Android TV, Play TV requirements
 - [ ] Download space limit setting: the user picks the most space downloads may use (e.g. 5 / 10 / 25 / 50 GB / no limit), used bytes shown against it; the pre-flight refuses past the limit as well as on free space
 - [ ] Pick audio / subtitles on the detail screen (idea, every device): tap a track in the expanded Media list to tick it, Play / Resume starts with it (`openPlayer` passes the Jellyfin indexes, the player already takes them). The pick lasts while the page is open; the player's reports save it on the server once it plays. Today the list only shows the server's defaults, picks happen in the player's tracks menu
