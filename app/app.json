@@ -103,6 +103,7 @@
       [
         "@react-native-tvos/config-tv",
         {
+          "androidTVBanner": "./assets/tv/android-banner-320x180.png",
           "appleTVImages": {
             "iconLayers": {
               "front": "./assets/tv/icon-front-1280x768.png",
