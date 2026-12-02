@@ -258,7 +258,7 @@ Release:
 Spike 2026-12-01 (Google TV emulator, quick fixes kept off `main`): builds with the same TV fork, the Apple TV views show, mpv plays; sizes, icons, tabs, Back, focus and text input need work. Findings: `docs/research/android-tv.md`. Same `Tv<Screen>` views as Apple TV; tvOS vs Android TV only through `features`, tokens and `components/tv/` (`docs/decisions/tv-code-structure.md` rule 7). Order: 1 → 2, then 3 + 4 in parallel; 6 before 5, 7, 8, 9.
 
 - [x] 0. Research + plan (`docs/research/android-tv.md`, this list)
-- [ ] 1. Build: config plugin for the Android TV prebuild (`EXPO_TV=1 -p android` with no hand edits) - `adjustPan` on TV only, launcher banner (`androidTVBanner`, 320 × 180), build + install steps in `docs/decisions/tv-build.md`
+- [x] 1. Build: the Android TV prebuild needs no hand edits (`EXPO_TV=1 -p android`; no own plugin - `android.softwareKeyboardLayoutMode: 'pan'` from `app.config.ts`) - `adjustPan` on TV only, launcher banner (`androidTVBanner`, 320 × 180), build + install steps in `docs/decisions/tv-build.md`
 - [ ] 2. Device features: `lastingFiles` false only on tvOS (Android TV keeps the kv-store), Jellyfin device name Apple TV / Android TV (`src/api.ts`), `modules/tv-back` native view on tvOS only, downloads stay off; `setDevice('androidTv')` in `src/testDevice.ts`
 - [ ] 3. TV scale: `tvUnit` (window width / 1920: 1 on tvOS, 0.5 on Android TV) on the `tv` tokens + TV `deviceSizes`; check the shared components shown on TV (cards, avatar, skeletons, `Message`)
 - [ ] 4. TV icons: `TvSymbol` maps SF Symbol names to Material Symbols for every TV icon; a test that every name used has a mapping
